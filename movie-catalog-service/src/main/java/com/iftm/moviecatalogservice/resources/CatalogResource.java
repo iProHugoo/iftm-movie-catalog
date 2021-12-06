@@ -24,7 +24,7 @@ public class CatalogResource {
 	public List<CatalogItem> getCatalog(@PathVariable("userId") String userId) {
 
 		// 1) Obter todos os Movies IDs;
-		UserRating userRating = restTemplate.getForObject("http://ratings-data-service/ratingsdata/users" + userId,
+		UserRating userRating = restTemplate.getForObject("http://ratings-data-service/ratingsdata/user/" + userId,
 				UserRating.class);
 
 		return userRating.getRatings().stream().map(rating -> {

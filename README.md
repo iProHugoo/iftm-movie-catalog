@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Origem** | Faculdade (IFTM), disciplina de Projeto Back-End Microsserviços e NoSQL |
-| **Situação** | Concluído (2021), com um erro conhecido na rota do catálogo |
+| **Situação** | Concluído (2021) |
 | **Tecnologias** | Java 11 · Spring Boot 2.5 · Spring Cloud Netflix Eureka · API do TMDB |
 
 ## Sobre o projeto
@@ -49,7 +49,7 @@ flowchart LR
 | `http://localhost:8082/movies/550` | Título e sinopse de um filme, pelo número dele no TMDB |
 | `http://localhost:8083/ratingsdata/movies/550` | A nota de um filme |
 | `http://localhost:8083/ratingsdata/user/hugo` | As notas de um usuário |
-| `http://localhost:8081/catalog/hugo` | O catálogo completo (veja [Limitações](#limitações)) |
+| `http://localhost:8081/catalog/hugo` | O catálogo completo |
 
 ## Como rodar
 
@@ -59,16 +59,13 @@ flowchart LR
 2. Ligue os serviços, cada um num terminal e na pasta dele, **começando pelo `discovery-server`**:
 
    ```bash
-   ./mvnw spring-boot:run -Dmaven.test.skip=true
+   ./mvnw spring-boot:run
    ```
 
-   A opção no fim pula os testes: o do `discovery-server` não compila com as bibliotecas do projeto.
-
-3. Abra `http://localhost:8761` e confira se os outros três aparecem na lista.
+3. Abra `http://localhost:8761` e confira se os outros três aparecem na lista. O catálogo pode levar mais um minuto para enxergar os outros.
 
 ## Limitações
 
-- **A rota do catálogo não funciona como está.** O `movie-catalog-service` chama `/ratingsdata/users` seguido do usuário, mas o serviço de notas atende em `/ratingsdata/user/`. Para corrigir, troque `users` por `user/` no controlador do catálogo.
 - As notas são fixas no código, iguais para qualquer usuário: não há banco de dados.
 
 ## Autor
